@@ -106,7 +106,7 @@
 
 /* ---------- 코드 셀 ---------- */
 .reveal .jp-InputArea { position: relative; display: block; }
-.reveal .jp-Cell .jp-InputPrompt {
+.reveal .jp-CodeCell .jp-InputPrompt {
   color: var(--orange) !important;   /* lab CSS가 비활성 셀 프롬프트를 회색·반투명으로 덮어씀 */
   opacity: 1 !important;
   position: absolute;
@@ -283,3 +283,4 @@
 .reveal .controls { color: var(--navy); }
 .reveal .slide-number { background: transparent; color: var(--muted); font-family: var(--sans); font-size: 14px; right: 20px; bottom: 14px; }
 .reveal.has-dark-background .controls, .reveal.has-dark-background .slide-number { color: #C3CBD9; }
+.reveal .jp-MarkdownCell .jp-InputPrompt { display: none !important; }
