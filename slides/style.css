@@ -284,3 +284,73 @@
 .reveal .slide-number { background: transparent; color: var(--muted); font-family: var(--sans); font-size: 14px; right: 20px; bottom: 14px; }
 .reveal.has-dark-background .controls, .reveal.has-dark-background .slide-number { color: #C3CBD9; }
 .reveal .jp-MarkdownCell .jp-InputPrompt { display: none !important; }
+
+/* ---------- 섹션 슬라이드 보강 ---------- */
+/* 큰 숫자 카드 (노트북 마크다운의 <div class="stats">) */
+.reveal .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 8px 0 26px; }
+.reveal .stats > div {
+  background: var(--tint);
+  border-radius: 14px;
+  padding: 20px 22px 18px;
+}
+.reveal .stats strong {
+  display: block;
+  font-size: 46px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+.reveal .stats span { display: block; margin-top: 8px; font-size: 17px; line-height: 1.45; color: var(--muted); }
+.reveal .stats > div.ours { background: var(--orange-tint); }
+.reveal .stats > div.ours strong { color: #C4501A; }   /* 주황 글자: 흰 바탕 대비 4.5:1 이상 */
+
+/* 그림이 있는 섹션 슬라이드: 글 왼쪽, 그림 오른쪽 */
+.reveal .jp-RenderedMarkdown:has(> p > img) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  column-gap: 40px;
+  align-content: start;
+}
+.reveal .jp-RenderedMarkdown:has(> p > img) > * { grid-column: 1; }
+.reveal .jp-RenderedMarkdown:has(> p > img) > :is(h1, h2) { grid-column: 1 / -1; }
+.reveal .jp-RenderedMarkdown > p:has(> img) { grid-column: 2; grid-row: 2 / span 8; margin: 0; max-width: none; }
+.reveal .jp-RenderedMarkdown > p > img { display: block; width: 100%; height: auto; }
+
+/* 순서 목록(섹션 4)은 단계 카드로 */
+.reveal section:not(.is-dark) .jp-RenderedMarkdown > ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+  counter-reset: step;
+}
+.reveal section:not(.is-dark) .jp-RenderedMarkdown > ol > li {
+  counter-increment: step;
+  background: var(--tint);
+  border-radius: 14px;
+  padding: 18px 22px 20px;
+  margin: 0;
+  max-width: none;
+}
+.reveal section:not(.is-dark) .jp-RenderedMarkdown > ol > li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+/* 결론(네이비) 슬라이드의 숫자 카드 */
+.reveal section.is-dark .stats > div { background: rgba(255, 255, 255, .08); }
+.reveal section.is-dark .stats strong { color: #fff; }
+.reveal section.is-dark .stats > div.ours strong { color: var(--orange); }
+.reveal section.is-dark .stats span { color: #C3CBD9; }

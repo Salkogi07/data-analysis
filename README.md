@@ -8,6 +8,15 @@
 - `발표자료.pptx`: PPT 버전 (슬라이드마다 노트북 해당 셀로 가는 링크)
 - `data/jachwi_rent.csv`: 원본에서 자취방 월세 계약만 걸러낸 데이터 (노트북이 이 파일을 읽음)
 
+## Jupyter에서 슬라이드로 발표 (RISE)
+
+1. `pip install jupyterlab_rise`
+2. Anaconda 환경이면 `jupyter labextension disable --level=user @pyviz/jupyterlab_pyviz`
+   (이 확장이 켜져 있으면 RISE 슬라이드가 빈 화면으로 뜸)
+3. JupyterLab에서 `University_Rent_Presentation.ipynb`를 열고 `Ctrl+R`
+   - `Space`: 다음, `Shift+Enter`: 코드 실행, 실행 장면을 보이려면 먼저 Edit → Clear Outputs of All Cells
+   - 디자인은 노트북 옆의 `rise.css`가 자동 적용
+
 ## 발표 슬라이드 (GitHub Pages)
 
 - 슬라이드: https://salkogi07.github.io/data-analysis/slides.html
