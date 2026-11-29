@@ -46,7 +46,7 @@ def main():
     med = y25.assign(대학가=y25['법정동명'].map(dong_to_area)).groupby('대학가')['월세'].median()
 
     geo = json.loads((ROOT / 'slides/seoul_gu.json').read_text(encoding='utf-8'))
-    fig, ax = plt.subplots(figsize=(7.2, 5.6), dpi=200)
+    fig, ax = plt.subplots(figsize=(7.2, 5.6), dpi=110)
     for f in geo['features']:
         g = f['geometry']
         rings = g['coordinates'] if g['type'] == 'Polygon' else [p[0] for p in g['coordinates']]

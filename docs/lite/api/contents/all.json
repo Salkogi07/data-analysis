@@ -1,0 +1,57 @@
+{
+  "content": [
+    {
+      "content": null,
+      "created": "2026-11-29T13:02:39.628169Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-11-29T13:02:39.628169Z",
+      "mimetype": null,
+      "name": "data",
+      "path": "data",
+      "size": null,
+      "type": "directory",
+      "writable": true
+    },
+    {
+      "content": null,
+      "created": "2026-11-29T13:02:39.692417Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-11-29T13:02:39.718551Z",
+      "mimetype": null,
+      "name": "fonts",
+      "path": "fonts",
+      "size": null,
+      "type": "directory",
+      "writable": true
+    },
+    {
+      "content": null,
+      "created": "2026-11-29T13:02:39.719552Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-11-29T13:02:37.550634Z",
+      "mimetype": null,
+      "name": "University_Rent_Presentation.ipynb",
+      "path": "University_Rent_Presentation.ipynb",
+      "size": 702696,
+      "type": "notebook",
+      "writable": true
+    }
+  ],
+  "created": "2026-11-29T13:02:39.628169Z",
+  "format": "json",
+  "hash": null,
+  "hash_algorithm": null,
+  "last_modified": "2026-11-29T13:02:39.719552Z",
+  "mimetype": null,
+  "name": "",
+  "path": "",
+  "size": null,
+  "type": "directory",
+  "writable": true
+}

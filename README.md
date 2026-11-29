@@ -1,40 +1,56 @@
 # 대학가 자취방 월세는 어디가 제일 비쌀까?
 
-서울시 부동산 전월세가 정보(2017~2025)로 서울 대학가 8곳의 자취방 월세를 비교한 데이터 분석입니다.
+서울시 부동산 전월세가 정보(2017~2025)로 서울 대학가 8곳의 자취방 월세를 비교하고, 동양미래대 근처 고척동이 어느 수준인지 살펴본 데이터 분석입니다.
 
-- `University_Rent_Presentation.ipynb`: 발표용 노트북 (슬라이드는 이 노트북으로 만듦)
-- `대학가_월세분석.ipynb`: 처음 분석 노트북 (PPT 링크가 가리키는 노트북 페이지)
-- `발표대본.md`: 발표 대본
-- `발표자료.pptx`: PPT 버전 (슬라이드마다 노트북 해당 셀로 가는 링크)
-- `data/jachwi_rent.csv`: 원본에서 자취방 월세 계약만 걸러낸 데이터 (노트북이 이 파일을 읽음)
+## 바로 열기
 
-## Jupyter에서 슬라이드로 발표 (RISE)
+| 링크 | 내용 |
+|---|---|
+| https://salkogi07.github.io/data-analysis/ | 발표 노트북을 **브라우저에서 바로 실행되는 Jupyter**(JupyterLite)로 엽니다. 설치 필요 없음 |
+| https://salkogi07.github.io/data-analysis/slides.html | 같은 노트북으로 만든 **웹 슬라이드** |
 
-1. `pip install jupyterlab_rise`
-2. Anaconda 환경이면 `jupyter labextension disable --level=user @pyviz/jupyterlab_pyviz`
-   (이 확장이 켜져 있으면 RISE 슬라이드가 빈 화면으로 뜸)
-3. JupyterLab에서 `University_Rent_Presentation.ipynb`를 열고 `Ctrl+R`
-   - `Space`: 다음, `Shift+Enter`: 코드 실행, 실행 장면을 보이려면 먼저 Edit → Clear Outputs of All Cells
-   - 디자인은 노트북 옆의 `rise.css`가 자동 적용
+### 브라우저 Jupyter로 발표할 때
+- 처음 열면 브라우저용 파이썬(Pyodide)을 받느라 몇 초~수십 초 걸립니다. 오른쪽 위 커널 표시가 `Python (Pyodide)`로 준비되면 시작합니다.
+- 셀을 순서대로 `Shift+Enter`로 실행합니다. 메뉴의 **Run → Run All Cells**로 한 번에 실행할 수도 있습니다.
+- 실행하면 그래프가 나오는 장면을 보이려면 먼저 **Edit → Clear Outputs of All Cells**로 저장된 결과를 지웁니다.
+- 노트북을 고쳐도 내 브라우저에만 저장됩니다. 사이트의 원본은 바뀌지 않습니다.
+- 인터넷 연결이 필요합니다.
 
-## 발표 슬라이드 (GitHub Pages)
+### 웹 슬라이드로 발표할 때
+- `→` · 스페이스 · 클리커: 코드 슬라이드에서는 먼저 '▶ 실행'(결과 표시), 한 번 더 누르면 다음 슬라이드
+- `S`: 발표자 노트(노트북의 '발표 대본'), `Alt`+클릭: 확대, `F`: 전체 화면
+- 웹 슬라이드의 '실행'은 노트북에 저장된 결과를 보여 주는 연출입니다.
 
-- 슬라이드: https://salkogi07.github.io/data-analysis/slides.html
-  - `→`·스페이스·클리커: 코드 슬라이드에서는 먼저 '▶ 실행'(결과 표시), 한 번 더 누르면 다음 슬라이드
-  - `S`: 발표자 노트(노트북의 '발표 대본'), `Alt`+클릭: 확대, `F`: 전체화면
-  - '실행'은 노트북에 저장된 결과를 보여 주는 연출입니다. 브라우저에서 파이썬을 돌리지는 않습니다.
-- 노트북 전체: https://salkogi07.github.io/data-analysis/
+## 파일 구성
 
-노트북을 고친 뒤 아래를 실행하고 push하면 슬라이드가 갱신됩니다. 슬라이드 스타일은 `slides/style.css`, 동작은 `slides/template.html.j2`에 있습니다.
+| 경로 | 설명 |
+|---|---|
+| `University_Rent_Presentation.ipynb` | 발표 노트북 (분석 코드, 설명, 그래프, 절마다 접힌 '발표 대본') |
+| `data/jachwi_rent.csv` | 원본에서 자취방 월세 계약만 걸러 낸 데이터 (노트북이 읽는 파일) |
+| `fonts/` | 그래프 한글용 나눔고딕 (Windows가 아닌 환경용, OFL 라이선스: `fonts/OFL.txt`) |
+| `slides/template.html.j2`, `slides/style.css` | 웹 슬라이드의 동작과 디자인 |
+| `slides/make_figures.py` | 1절 서울 대학가 지도(`slides/img/map.png`)를 그리는 스크립트 |
+| `slides/seoul_gu.json` | 지도용 서울 구 경계 ([southkorea/seoul-maps](https://github.com/southkorea/seoul-maps), 통계청 2013) |
+| `slides/build_site.py` | `docs/`(GitHub Pages)를 다시 만드는 스크립트 |
+| `docs/` | GitHub Pages: `index.html`(브라우저 Jupyter로 이동), `lite/`(JupyterLite), `slides.html`(웹 슬라이드) |
+
+## 내 컴퓨터에서 실행
+
+Anaconda(Python, pandas, numpy, matplotlib)가 있으면 됩니다.
 
 ```bash
-jupyter nbconvert --to slides University_Rent_Presentation.ipynb --template-file slides/template.html.j2 \
-  --SlidesExporter.reveal_width=1280 --SlidesExporter.reveal_height=720 \
-  --SlidesExporter.reveal_number=c/t --SlidesExporter.reveal_transition=fade \
-  --SlidesExporter.file_extension=.html --output-dir docs --output slides
-jupyter nbconvert --to html 대학가_월세분석.ipynb --output-dir docs --output index
+jupyter lab University_Rent_Presentation.ipynb
 ```
+
+## 노트북을 고친 뒤 사이트 갱신
+
+```bash
+pip install jupyterlite-core jupyterlite-pyodide-kernel   # 처음 한 번
+python slides/build_site.py                               # docs/slides.html, docs/lite/ 다시 만듦
+```
+
+그다음 commit하고 push하면 GitHub Pages에 반영됩니다. 지도를 바꿨다면 `python slides/make_figures.py`로 다시 그린 뒤 노트북 1절의 그림을 교체합니다.
 
 ## 원본 데이터
 
-[서울 열린데이터광장 OA-21276](https://data.seoul.go.kr/dataList/OA-21276/S/1/datasetView.do)에서 연도별 파일을 받아 `data/raw/2017.txt` … `data/raw/2025.csv`처럼 연도 이름으로 저장하면, `data/jachwi_rent.csv`가 없을 때 노트북이 원본에서 다시 만듭니다. (원본은 약 700MB라 저장소에 포함하지 않음)
+[서울 열린데이터광장 OA-21276 서울시 부동산 전월세가 정보](https://data.seoul.go.kr/dataList/OA-21276/S/1/datasetView.do)에서 연도별 파일을 받아 `data/raw/2017.txt` … `data/raw/2025.csv`처럼 저장하면, `data/jachwi_rent.csv`가 없을 때 노트북이 원본에서 다시 만듭니다. 원본은 약 700MB라 저장소에 넣지 않았습니다.

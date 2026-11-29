@@ -1,3 +1,5 @@
 data/raw/
 .ipynb_checkpoints/
 anaconda_projects/
+.virtual_documents/
+.jupyterlite.doit.db

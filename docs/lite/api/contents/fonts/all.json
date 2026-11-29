@@ -1,0 +1,57 @@
+{
+  "content": [
+    {
+      "content": null,
+      "created": "2026-11-29T13:02:39.692417Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-11-29T12:29:39.403816Z",
+      "mimetype": "font/ttf",
+      "name": "NanumGothic-Bold.ttf",
+      "path": "fonts/NanumGothic-Bold.ttf",
+      "size": 2073868,
+      "type": "file",
+      "writable": true
+    },
+    {
+      "content": null,
+      "created": "2026-11-29T13:02:39.699432Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-11-29T12:29:39.408817Z",
+      "mimetype": "font/ttf",
+      "name": "NanumGothic-Regular.ttf",
+      "path": "fonts/NanumGothic-Regular.ttf",
+      "size": 2054744,
+      "type": "file",
+      "writable": true
+    },
+    {
+      "content": null,
+      "created": "2026-11-29T13:02:39.718551Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-11-29T12:29:39.411816Z",
+      "mimetype": "text/plain",
+      "name": "OFL.txt",
+      "path": "fonts/OFL.txt",
+      "size": 4534,
+      "type": "file",
+      "writable": true
+    }
+  ],
+  "created": "2026-11-29T13:02:39.692417Z",
+  "format": "json",
+  "hash": null,
+  "hash_algorithm": null,
+  "last_modified": "2026-11-29T13:02:39.718551Z",
+  "mimetype": null,
+  "name": "fonts",
+  "path": "fonts",
+  "size": null,
+  "type": "directory",
+  "writable": true
+}
