@@ -1,0 +1,91 @@
+{#- nbconvert reveal 템플릿 확장: PPT 스타일 CSS + 16:9 고정 + 넘치는 슬라이드 자동 축소 -#}
+{%- extends 'reveal/index.html.j2' -%}
+
+{%- block html_head_css -%}
+<style>
+{% include 'style.css' %}
+</style>
+{%- endblock html_head_css -%}
+
+{% block footer_js %}
+<script>
+// 표지·결론·마무리 슬라이드는 네이비 배경
+var DARK = ['#cell-id\\=ba4a83b2', '#cell-id\\=030e99f3', '#cell-id\\=thanks'];
+document.querySelectorAll('.reveal .slides > section').forEach(function (s) {
+  if (DARK.some(function (sel) { return s.querySelector(sel); })) {
+    s.classList.add('is-dark');
+    // reveal은 안쪽 section의 배경으로 밝기를 판단 → 안쪽에도 달아야 화살표·번호가 밝게 바뀐다
+    [s].concat([].slice.call(s.querySelectorAll('section'))).forEach(function (x) {
+      x.setAttribute('data-background-color', '#17213A');
+    });
+  }
+});
+
+require(
+  { waitSeconds: 15 },
+  ["{{ reveal_url_prefix }}/dist/reveal.js", "{{ reveal_url_prefix }}/plugin/notes/notes.js",
+   "{{ reveal_url_prefix }}/plugin/zoom/zoom.js"],
+  function (Reveal, RevealNotes, RevealZoom) {
+    // 내용이 슬라이드를 넘치면 마지막 코드 셀만 줄인다 (제목 위치·크기는 그대로, 잘리는 코드 없음).
+    // 순서: ① 코드만 있는 긴 셀은 두 단으로 ② 결과(그래프·표)가 더 길면 결과만 먼저 줄임
+    //       ③ 그래도 넘치면 셀 전체를 줄임 (너비를 100%/배율로 넓혀서 화면 폭은 그대로)
+    function fit() {
+      var s = Reveal.getCurrentSlide();
+      if (!s) return;
+      var cells = s.querySelectorAll('.jp-CodeCell');
+      var t = cells.length ? cells[cells.length - 1] : s;
+      var out = t.querySelector('.jp-Cell-outputWrapper');
+      var inp = t.querySelector('.jp-Cell-inputWrapper');
+      t.style.transform = t.style.width = '';
+      t.classList.remove('two-col');
+      if (out) out.style.transform = '';
+      t.style.transformOrigin = 'top left';
+
+      // 화면 좌표(reveal 배율 포함). transform이 반영되는 getBoundingClientRect로 잰다
+      var box = s.getBoundingClientRect();
+      var pad = parseFloat(getComputedStyle(s).paddingBottom) / s.clientHeight;
+      var avail = box.top + box.height * (1 - pad);
+      function bottom() {
+        var b = 0;
+        [].forEach.call(t === s ? s.children : t.children, function (c) {
+          b = Math.max(b, c.getBoundingClientRect().bottom);
+        });
+        return b;
+      }
+
+      if (t.classList.contains('jp-mod-noOutputs') && bottom() > avail) t.classList.add('two-col');
+      if (out && inp) {
+        var o = out.getBoundingClientRect(), inB = inp.getBoundingClientRect().bottom;
+        if (o.bottom > avail && o.bottom > inB) {
+          var zo = Math.max((Math.max(avail, inB) - o.top) / o.height, 0.6);
+          out.style.transformOrigin = 'top left';
+          out.style.transform = 'scale(' + zo.toFixed(3) + ')';
+        }
+      }
+      var z = 1;
+      for (var i = 0; i < 8; i++) {
+        var over = Math.max((bottom() - box.top) / (avail - box.top), t.scrollWidth / t.clientWidth);
+        if (over <= 1.005) break;
+        z = Math.max(z / over, 0.4);
+        if (t !== s) t.style.width = (100 / z).toFixed(2) + '%';
+        t.style.transform = 'scale(' + z.toFixed(3) + ')';
+      }
+    }
+    Reveal.initialize({
+      controls: true,
+      progress: true,
+      history: true,
+      center: false,
+      transition: "{{ reveal_transition }}",
+      slideNumber: "{{ reveal_number }}",
+      plugins: [RevealNotes, RevealZoom],  // Alt+클릭: 코드·그래프 확대
+      width: {{ reveal_width }},
+      height: {{ reveal_height }},
+      margin: 0
+    }).then(fit);
+    Reveal.addEventListener('slidechanged', fit);
+    window.addEventListener('load', fit);
+  }
+);
+</script>
+{% endblock footer_js %}

@@ -1,0 +1,240 @@
+/* 발표자료.pptx와 같은 팔레트: 네이비 #17213A, 주황(우리 학교) #F47230, 파랑 #257DE0, 회색 #9C9C9C */
+:root {
+  --navy: #17213A;
+  --ink: #1F2328;
+  --muted: #5A6270;
+  --orange: #F47230;
+  --blue: #257DE0;
+  --tint: #F2F4F7;
+  --line: #DDE1E7;
+  --code-fg: #E6EAF2;
+  --sans: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --mono: Consolas, 'D2Coding', 'Courier New', monospace;
+}
+
+/* ---------- 슬라이드 틀 ---------- */
+.reveal { font-family: var(--sans); color: var(--ink); font-size: 22px; }
+.reveal .slides { text-align: left; }
+/* nbconvert는 슬라이드마다 section을 두 겹으로 만든다: 바깥은 틀, 안쪽이 실제 슬라이드 */
+.reveal .slides > section { height: 100%; padding: 0 !important; }
+.reveal .slides > section > section {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 44px 64px 40px !important;
+  font-family: var(--sans);
+  word-break: keep-all;
+}
+.reveal .slides section .jp-Cell { padding: 0; margin: 0; }
+.reveal .slides section .jp-Cell + .jp-Cell { margin-top: 18px; }
+.jp-Collapser, .jp-OutputPrompt { display: none !important; }
+.reveal ::selection { background: rgba(244, 114, 48, .28); color: inherit; }
+
+/* ---------- 제목과 설명 ---------- */
+.reveal .jp-RenderedMarkdown h1,
+.reveal .jp-RenderedMarkdown h2,
+.reveal .jp-RenderedMarkdown h3 {
+  font-family: var(--sans);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  text-shadow: none;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+.reveal .jp-RenderedMarkdown p,
+.reveal .jp-RenderedMarkdown li {
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 70ch;
+}
+.reveal .jp-RenderedMarkdown p { margin: 0 0 10px; }
+.reveal .jp-RenderedMarkdown ul { display: block; margin: 0; padding-left: 1.2em; }
+.reveal .jp-RenderedMarkdown ul ul { margin-top: 4px; }
+.reveal .jp-RenderedMarkdown li { margin: 0 0 6px; }
+.reveal .jp-RenderedMarkdown li::marker { color: var(--orange); }
+.reveal .jp-RenderedMarkdown strong { color: var(--navy); }
+.reveal .jp-RenderedMarkdown em { font-style: normal; color: var(--muted); }
+.reveal .jp-RenderedMarkdown code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #E8ECF3;
+  color: var(--navy);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.reveal a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 마크다운 표 (발표 순서, 결론) */
+.reveal .jp-RenderedMarkdown table {
+  border-collapse: collapse;
+  margin: 8px 0 0;
+  font-size: 19px;
+  width: 100%;
+}
+.reveal .jp-RenderedMarkdown th {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 14px;
+  border: 0;
+}
+.reveal .jp-RenderedMarkdown td {
+  font-size: 19px;
+  text-align: left;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+/* ---------- 코드 셀: 왼쪽 코드, 오른쪽 결과 ---------- */
+.reveal .jp-CodeCell:not(.jp-mod-noOutputs) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(min-content, 1fr);  /* 표는 최소 자기 폭 확보 */
+  gap: 28px;
+  align-items: start;
+}
+/* 코드가 짧고 결과가 넓은 셀은 위아래로 (대학가 붙이기, 연도별 건수) */
+.reveal :is(#cell-id\=area-map, #cell-id\=1e9f87f4).jp-CodeCell { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.reveal .jp-InputArea { position: relative; display: block; }
+.reveal .jp-Cell .jp-InputPrompt {
+  color: var(--orange) !important;   /* lab CSS가 비활성 셀 프롬프트를 회색·반투명으로 덮어씀 */
+  opacity: 1 !important;
+  position: absolute;
+  bottom: 9px;
+  right: 14px;
+  z-index: 1;
+  width: auto !important;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--orange);
+  opacity: 1;
+}
+.reveal .jp-CodeMirrorEditor,
+.reveal .jp-InputArea-editor {
+  display: block !important;  /* lab CSS의 table-cell은 내용 폭까지만 늘어남 → 자동 축소 시 가로를 다시 채우게 */
+  width: auto !important;
+  max-width: none;
+  background: var(--navy) !important;
+  border: 0 !important;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(23, 33, 58, 0.18);
+}
+.reveal .jp-InputArea-editor { overflow: visible !important; }  /* lab CSS의 overflow:hidden이 긴 줄을 잘라먹음 */
+.reveal .jp-InputArea :is(.cm-editor, .highlight, pre) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.reveal .jp-mod-noOutputs.two-col pre {   /* 코드만 있는 긴 셀: fit()이 붙임 */
+  column-count: 2;
+  column-gap: 32px;
+  word-break: keep-all;          /* 반쪽 폭에서도 한글 문자열이 단어 중간에서 끊기지 않게 */
+  overflow-wrap: break-word;
+}
+.reveal .jp-InputArea .highlight { margin: 0; background: transparent; }
+.reveal .jp-InputArea pre {
+  width: auto;
+  margin: 0;
+  padding: 18px 22px 30px;
+  box-shadow: none;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--code-fg);
+  white-space: pre-wrap;      /* 긴 줄은 잘리지 않고 다음 줄로 */
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* 문법 색 (PPT 코드 패널과 동일) */
+.reveal .jp-InputArea .highlight * { color: var(--code-fg); background: none; font-weight: 400; }
+.reveal .jp-InputArea .highlight :is(.c, .c1, .cm, .ch) { color: #8B95A7; font-style: italic; }
+.reveal .jp-InputArea .highlight :is(.s, .s1, .s2, .sa, .se, .si, .sd) { color: #F5A97F; }
+.reveal .jp-InputArea .highlight :is(.k, .kn, .kc, .ow, .nb, .bp) { color: #7FB6FF; }
+.reveal .jp-InputArea .highlight :is(.mi, .mf, .m) { color: #E8B23A; }
+.reveal .jp-InputArea .highlight :is(.nf, .nc) { color: #FFFFFF; font-weight: 700; }
+
+/* ---------- 결과 ---------- */
+/* 넘치는 표를 숨은 스크롤로 감추지 않는다 → 자동 축소가 넘침을 감지 */
+.reveal .jp-OutputArea, .reveal .jp-OutputArea-output { overflow: visible; }
+.reveal .jp-OutputArea-child { display: block; }
+/* 연도별 추이 셀: 그래프 아래 trend 표(2017·2025 값은 다음 슬라이드 표에 다시 나옴)는
+   슬라이드에서만 생략. 코드와 노트북 출력은 그대로 */
+.reveal #cell-id\=0ecef109 .jp-OutputArea-child:last-child { display: none; }.reveal .jp-OutputArea-output { padding: 0; }
+.reveal .jp-OutputArea-output + * { margin-top: 0; }
+.reveal .jp-OutputArea-child + .jp-OutputArea-child { margin-top: 12px; }
+.reveal .jp-RenderedImage img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 400px;          /* 셀이 넓어져도 그래프가 커지지 않게 → 코드가 덜 줄어듦 */
+  height: auto;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+.reveal .jp-RenderedText pre {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--tint);
+  border-radius: 8px;
+  box-shadow: none;
+  width: auto;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.reveal .jp-OutputArea table {
+  border-collapse: collapse;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  table-layout: auto;
+}
+.reveal .jp-OutputArea :is(th, td) {
+  padding: 5px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+.reveal .jp-OutputArea thead th {
+  color: var(--navy);
+  border-bottom: 2px solid var(--navy);
+  white-space: normal;        /* 긴 열 이름은 줄바꿈해서 표 폭을 줄인다 */
+  word-break: keep-all;
+  vertical-align: bottom;
+}
+.reveal .jp-OutputArea tbody th { text-align: left; color: var(--ink); font-weight: 400; }
+.reveal .jp-OutputArea tbody tr:nth-child(odd) { background: transparent; }
+.reveal .jp-OutputArea tbody tr:hover { background: var(--tint); }
+
+/* ---------- 네이비 슬라이드 (표지 · 결론 · 마무리) ---------- */
+.reveal section.is-dark { color: var(--code-fg); }
+.reveal section.is-dark .jp-RenderedMarkdown :is(h1, h2, h3, strong) { color: #fff; }
+.reveal section.is-dark .jp-RenderedMarkdown h1 { font-size: 64px; line-height: 1.2; margin: 96px 0 20px; max-width: 13em; }
+.reveal section.is-dark .jp-RenderedMarkdown h1 + h3 { font-size: 26px; font-weight: 400; color: #CADCFC; margin-bottom: 72px; }
+.reveal section.is-dark .jp-RenderedMarkdown :is(p, li, td) { color: #DCE2EC; }
+.reveal section.is-dark .jp-RenderedMarkdown strong { color: var(--orange); }
+.reveal section.is-dark .jp-RenderedMarkdown a { color: #fff; }
+.reveal section.is-dark .jp-RenderedMarkdown th { background: var(--orange); color: var(--navy) !important; }  /* 흰 글자는 3:1 미만 */
+.reveal section.is-dark .jp-RenderedMarkdown td { border-bottom-color: rgba(255, 255, 255, 0.16); }
+.reveal section.is-dark .jp-RenderedMarkdown tr { background: transparent !important; }
+.reveal section.is-dark .jp-RenderedMarkdown td strong { color: #fff; }
+.reveal section.is-dark #cell-id\=thanks h2 { font-size: 72px; margin: 200px 0 16px; }
+
+/* ---------- reveal 크롬 ---------- */
+.reveal .progress { color: var(--orange); height: 4px; }
+.reveal .progress span { background: var(--orange) !important; }
+.reveal .controls { color: var(--navy); }
+.reveal .slide-number { background: transparent; color: var(--muted); font-family: var(--sans); font-size: 14px; right: 20px; bottom: 14px; }
+.reveal.has-dark-background .controls, .reveal.has-dark-background .slide-number { color: #C3CBD9; }
