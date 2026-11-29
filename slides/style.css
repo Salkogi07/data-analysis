@@ -114,7 +114,9 @@
   right: 14px;
   z-index: 1;
   width: auto !important;
-  padding: 0;
+  padding: 2px 6px;
+  background: var(--navy);     /* 스크롤되는 코드 위에 겹쳐도 읽히게 */
+  border-radius: 4px;
   font-family: var(--mono);
   font-size: 13px;
 }
@@ -132,6 +134,18 @@
 }
 .reveal .jp-InputArea :is(.cm-editor, .highlight, pre) { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .reveal .jp-InputArea .highlight { margin: 0; background: transparent; transition: max-height .5s var(--ease); }
+/* 긴 코드는 줄이지 않고 패널 안에서 스크롤 (마우스 휠 · 스크롤바) */
+.reveal .jp-InputArea .highlight {
+  max-height: 556px;                 /* 슬라이드 본문 높이에 맞춤 */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(230, 234, 242, .35) transparent;
+}
+.reveal .ran.code-open .jp-InputArea .highlight { max-height: 260px; }  /* 결과와 같이 볼 때 */
+.reveal .jp-InputArea .highlight::-webkit-scrollbar { width: 8px; }
+.reveal .jp-InputArea .highlight::-webkit-scrollbar-thumb { background: rgba(230, 234, 242, .35); border-radius: 4px; }
+.reveal .jp-InputArea .highlight::-webkit-scrollbar-track { background: transparent; }
 .reveal .jp-InputArea pre {
   width: auto;
   margin: 0;
