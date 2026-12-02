@@ -406,7 +406,8 @@
         "label": "JupyterLab",
         "version": "4.6.5"
       }
-    }
+    },
+    "enableMemoryStorage": true
   },
   "jupyter-lite-schema-version": 0
 }

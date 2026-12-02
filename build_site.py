@@ -3,6 +3,7 @@
 실행 (저장소 루트에서): python build_site.py
 필요: pip install jupyterlite-core jupyterlite-pyodide-kernel
 """
+import json
 import shutil
 import subprocess
 import sys
@@ -45,6 +46,13 @@ def main():
                         f'--LiteBuildConfig.federated_extensions={pyodide_extension()}'],
                        cwd=tmp, check=True)
         assert (out / 'api/contents/all.json').is_file(), 'Lite 빌드에 파일 목록이 없음'
+
+        # 열었던 노트북을 브라우저 저장소에 남기지 않는다 → 항상 사이트의 최신 노트북이 열림
+        # (기본값이면 처음 연 사본이 브라우저에 남아, 사이트를 갱신해도 예전 내용이 보임)
+        cfg_path = out / 'jupyter-lite.json'
+        cfg = json.loads(cfg_path.read_text(encoding='utf-8'))
+        cfg['jupyter-config-data']['enableMemoryStorage'] = True
+        cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding='utf-8')
         shutil.rmtree(LITE, ignore_errors=True)
         shutil.copytree(out, LITE)
     print('완료:', LITE)
