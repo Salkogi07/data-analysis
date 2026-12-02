@@ -32,4 +32,4 @@ python build_site.py                                      # docs/lite/ 다시 �
 
 ## 원본 데이터
 
-[서울 열린데이터광장 OA-21276 서울시 부동산 전월세가 정보](https://data.seoul.go.kr/dataList/OA-21276/S/1/datasetView.do)에서 연도별 파일을 받아 `data/raw/2017.txt` … `data/raw/2025.csv`처럼 저장하면, `data/jachwi_rent.csv`가 없을 때 노트북이 원본에서 다시 만듭니다. 원본은 약 700MB라 저장소에 넣지 않았습니다.
+[서울 열린데이터광장 OA-21276 서울시 부동산 전월세가 정보](https://data.seoul.go.kr/dataList/OA-21276/S/1/datasetView.do)의 2017~2025년 연도별 파일 9개(약 504만 건, 약 700MB)에서 월세 계약 · 단독다가구/연립다세대/오피스텔 · 임대면적 33㎡ 이하 · 2017~2025년 계약만 걸러 `data/jachwi_rent.csv`(880,525건)로 저장했습니다. 원본은 크기 때문에 저장소에 넣지 않았습니다.
