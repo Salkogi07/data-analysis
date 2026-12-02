@@ -1,6 +1,6 @@
-"""GitHub Pages(docs/)를 다시 만든다: 웹 슬라이드 + 브라우저에서 실행되는 Jupyter(JupyterLite).
+"""GitHub Pages(docs/lite/)를 다시 만든다: 브라우저에서 실행되는 Jupyter(JupyterLite).
 
-실행 (저장소 루트에서): python slides/build_site.py
+실행 (저장소 루트에서): python build_site.py
 필요: pip install jupyterlite-core jupyterlite-pyodide-kernel
 """
 import shutil
@@ -11,13 +11,9 @@ from pathlib import Path
 
 import nbformat
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 NB = 'University_Rent_Presentation.ipynb'
-DOCS = ROOT / 'docs'
-
-
-def run(*args):
-    subprocess.run([sys.executable, '-m', *args], cwd=ROOT, check=True)
+LITE = ROOT / 'docs' / 'lite'
 
 
 def pyodide_extension():
@@ -30,14 +26,7 @@ def pyodide_extension():
     sys.exit('pyodide-kernel-extension을 찾지 못함: pip install jupyterlite-pyodide-kernel')
 
 
-def build_slides():
-    run('jupyter', 'nbconvert', '--to', 'slides', NB, '--template-file', 'slides/template.html.j2',
-        '--SlidesExporter.reveal_width=1280', '--SlidesExporter.reveal_height=720',
-        '--SlidesExporter.reveal_number=c/t', '--SlidesExporter.reveal_transition=fade',
-        '--SlidesExporter.file_extension=.html', '--output-dir', 'docs', '--output', 'slides')
-
-
-def build_lite():
+def main():
     with tempfile.TemporaryDirectory() as tmp:
         contents = Path(tmp) / 'contents'
         (contents / 'data').mkdir(parents=True)
@@ -50,15 +39,16 @@ def build_lite():
 
         out = Path(tmp) / 'lite'
         # --ignore-sys-prefix: Anaconda에 깔린 JupyterLab 확장(수백 MB)을 빼고 커널 확장만 넣는다
-        run('jupyter', 'lite', 'build', '--contents', str(contents), '--output-dir', str(out),
-            '--ignore-sys-prefix', '--no-sourcemaps', '--no-unused-shared-packages',
-            f'--LiteBuildConfig.federated_extensions={pyodide_extension()}')
+        subprocess.run([sys.executable, '-m', 'jupyter', 'lite', 'build', '--contents', str(contents),
+                        '--output-dir', str(out), '--ignore-sys-prefix', '--no-sourcemaps',
+                        '--no-unused-shared-packages',
+                        f'--LiteBuildConfig.federated_extensions={pyodide_extension()}'],
+                       cwd=tmp, check=True)
         assert (out / 'api/contents/all.json').is_file(), 'Lite 빌드에 파일 목록이 없음'
-        shutil.rmtree(DOCS / 'lite', ignore_errors=True)
-        shutil.copytree(out, DOCS / 'lite')
+        shutil.rmtree(LITE, ignore_errors=True)
+        shutil.copytree(out, LITE)
+    print('완료:', LITE)
 
 
 if __name__ == '__main__':
-    build_slides()
-    build_lite()
-    print('완료: docs/slides.html, docs/lite/')
+    main()

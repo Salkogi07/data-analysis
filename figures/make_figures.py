@@ -1,7 +1,7 @@
-"""발표 슬라이드용 그림을 만든다: slides/img/map.png (서울 대학가 8곳 지도).
+"""노트북 1절의 서울 대학가 8곳 지도를 그린다: figures/map.png
 
-실행: python slides/make_figures.py   (저장소 루트에서)
-구 경계: slides/seoul_gu.json — github.com/southkorea/seoul-maps (통계청 2013 행정구역, 간소화)
+실행: python figures/make_figures.py   (저장소 루트에서)
+구 경계: figures/seoul_gu.json — github.com/southkorea/seoul-maps (통계청 2013 행정구역, 간소화)
 """
 import json
 from pathlib import Path
@@ -45,7 +45,7 @@ def main():
     dong_to_area = {d: a for a, ds in AREAS.items() for d in ds}
     med = y25.assign(대학가=y25['법정동명'].map(dong_to_area)).groupby('대학가')['월세'].median()
 
-    geo = json.loads((ROOT / 'slides/seoul_gu.json').read_text(encoding='utf-8'))
+    geo = json.loads((ROOT / 'figures/seoul_gu.json').read_text(encoding='utf-8'))
     fig, ax = plt.subplots(figsize=(7.2, 5.6), dpi=110)
     for f in geo['features']:
         g = f['geometry']
@@ -66,7 +66,7 @@ def main():
     ax.set_aspect(1 / 0.79)   # 위도 37.5°에서 경도 1° ≈ 위도 0.79°
     ax.axis('off')
     ax.set_title('서울 대학가 8곳과 2025년 월세 중위값', loc='left', fontsize=13, color='#17213A')
-    out = ROOT / 'slides/img/map.png'
+    out = ROOT / 'figures/map.png'
     fig.savefig(out, bbox_inches='tight', facecolor='white')
     print('saved', out)
 
