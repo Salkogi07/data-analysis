@@ -25,7 +25,8 @@
 
 | 경로 | 설명 |
 |---|---|
-| `University_Rent_Presentation.ipynb` | 발표 노트북 (분석 코드, 설명, 그래프, 절마다 접힌 '발표 대본') |
+| `University_Rent_Presentation.ipynb` | 발표 노트북 (분석 코드, 설명, 그래프, 절마다 접힌 '발표 대본'). 코드 셀마다 `# [1]`, `# [2]` … 번호 주석으로 무엇을 하는지 적어 둠 |
+| `발표대본.md` | 슬라이드 23장 순서의 발표 대본. 코드 셀의 번호 주석에 맞춰 코드를 설명하는 말과 실행 시점, 예상 질문 |
 | `data/jachwi_rent.csv` | 원본에서 자취방 월세 계약만 걸러 낸 데이터 (노트북이 읽는 파일) |
 | `fonts/` | 그래프 한글용 나눔고딕 (Windows가 아닌 환경용, OFL 라이선스: `fonts/OFL.txt`) |
 | `slides/template.html.j2`, `slides/style.css` | 웹 슬라이드의 동작과 디자인 |
