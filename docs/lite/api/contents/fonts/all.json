@@ -2,7 +2,7 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-02T10:17:33.328800Z",
+      "created": "2026-12-02T10:27:54.371218Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
@@ -16,7 +16,7 @@
     },
     {
       "content": null,
-      "created": "2026-12-02T10:17:33.337832Z",
+      "created": "2026-12-02T10:27:54.378740Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
@@ -30,7 +30,7 @@
     },
     {
       "content": null,
-      "created": "2026-12-02T10:17:33.345857Z",
+      "created": "2026-12-02T10:27:54.387715Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
@@ -43,11 +43,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-02T10:17:33.328800Z",
+  "created": "2026-12-02T10:27:54.371218Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-02T10:17:33.345857Z",
+  "last_modified": "2026-12-02T10:27:54.387715Z",
   "mimetype": null,
   "name": "fonts",
   "path": "fonts",
