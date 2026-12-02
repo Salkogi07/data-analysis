@@ -407,7 +407,8 @@
         "version": "4.6.5"
       }
     },
-    "enableMemoryStorage": true
+    "enableMemoryStorage": true,
+    "contentsStorageName": "University_Rent_Presentation d1e4b57cfb8a"
   },
   "jupyter-lite-schema-version": 0
 }

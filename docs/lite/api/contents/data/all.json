@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-02T10:32:00.865350Z",
+      "created": "2026-12-02T10:59:11.202678Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-02T10:31:58.875331Z",
+      "last_modified": "2026-12-02T10:59:09.190274Z",
       "mimetype": "application/vnd.ms-excel",
       "name": "jachwi_rent.csv",
       "path": "data/jachwi_rent.csv",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-02T10:32:00.865350Z",
+  "created": "2026-12-02T10:59:11.202678Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-02T10:32:00.865350Z",
+  "last_modified": "2026-12-02T10:59:11.202678Z",
   "mimetype": null,
   "name": "data",
   "path": "data",
